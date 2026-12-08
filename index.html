@@ -1,1 +1,860 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tiệm Kẹp Nhà Mây - Kẹp Tóc Xinh Xắn</title>
+    <!-- Font chữ tròn trịa hỗ trợ tiếng Việt đẹp -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #FFF9FB;
+            --pink-light: #FFE6EE;
+            --pink-main: #FF8FAB;
+            --pink-dark: #FB6F92;
+            --lavender: #EAE4FF;
+            --mint: #E2F8F3;
+            --butter: #FFF3D6;
+            --text-main: #4A3B47;
+            --text-muted: #8C7A88;
+            --white: #FFFFFF;
+            --shadow: 0 10px 25px rgba(255, 143, 171, 0.15);
+        }
 
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-cream);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 15px rgba(255, 143, 171, 0.1);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--pink-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--pink-dark);
+        }
+
+        .wishlist-badge {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .wishlist-badge:hover {
+            border-color: var(--pink-main);
+            transform: scale(1.05);
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(135deg, #FFE6EE 0%, #EAE4FF 50%, #FFF3D6 100%);
+            margin: 20px 5%;
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .hero h1 {
+            font-size: 2.6rem;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: var(--pink-dark);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-primary {
+            background-color: var(--pink-dark);
+            color: var(--white);
+            padding: 14px 32px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-block;
+            box-shadow: 0 6px 15px rgba(251, 111, 146, 0.3);
+            transition: transform 0.3s, background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            background-color: #ff5c85;
+        }
+
+        /* Search & Filter Section */
+        .controls-section {
+            padding: 30px 5% 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 20px 12px 45px;
+            border-radius: 50px;
+            border: 2px solid var(--pink-light);
+            outline: none;
+            font-size: 1rem;
+            color: var(--text-main);
+            background: var(--white);
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--pink-main);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--pink-main);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 2px solid var(--pink-light);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--pink-main);
+            border-color: var(--pink-main);
+            color: var(--white);
+        }
+
+        /* Product Grid */
+        .products-section {
+            padding: 30px 5% 60px;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .product-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--pink-light);
+        }
+
+        .tag-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--butter);
+            color: #B87B14;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .fav-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--bg-cream);
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+
+        .fav-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .product-img-box {
+            height: 180px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            padding: 15px;
+        }
+
+        .product-img-box svg {
+            width: 130px;
+            height: 130px;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-img-box svg {
+            transform: rotate(-5deg) scale(1.08);
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--pink-dark);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .product-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin: 5px 0 8px;
+            color: var(--text-main);
+        }
+
+        .product-desc {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 12px;
+            border-top: 1px dashed var(--pink-light);
+        }
+
+        .price {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--pink-dark);
+        }
+
+        .detail-btn {
+            background: var(--pink-light);
+            color: var(--pink-dark);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .detail-btn:hover {
+            background: var(--pink-dark);
+            color: var(--white);
+        }
+
+        /* Styling Tips Section */
+        .tips-section {
+            background: var(--lavender);
+            margin: 20px 5% 60px;
+            border-radius: 30px;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        .tips-section h2 {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: var(--text-main);
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .tip-card {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .tip-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tip-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+            color: var(--pink-dark);
+        }
+
+        .tip-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(74, 59, 71, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .modal-content {
+            background: var(--white);
+            border-radius: 30px;
+            max-width: 500px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--pink-light);
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            color: var(--pink-dark);
+        }
+
+        .modal-svg {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            background: var(--bg-cream);
+            border-radius: 20px;
+            padding: 15px;
+        }
+
+        .styling-tip-box {
+            background: var(--mint);
+            padding: 15px;
+            border-radius: 15px;
+            margin: 15px 0 20px;
+            text-align: left;
+            font-size: 0.9rem;
+            color: #2E6F5E;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--white);
+            text-align: center;
+            padding: 30px 5%;
+            border-top: 2px solid var(--pink-light);
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero h1 { font-size: 1.9rem; }
+            .hero { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <a href="#" class="logo">🎀 Tiệm Kẹp Nhà Mây</a>
+        <ul class="nav-links">
+            <li><a href="#collection">Bộ sưu tập</a></li>
+            <li><a href="#tips">Mẹo phối tóc</a></li>
+        </ul>
+        <div class="wishlist-badge" onclick="showFavoritesOnly()" title="Xem danh sách yêu thích">
+            <span>💖</span> Yêu thích: <span id="fav-count">0</span>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <h1>Tô điểm mái tóc thêm <span>ngọt ngào</span> mỗi ngày ✨</h1>
+        <p>Khám phá thế giới kẹp tóc từ kẹp càng cua pastel, kẹp nơ công chúa cho đến kẹp thú bông len handmade siêu cấp đáng yêu!</p>
+        <a href="#collection" class="btn-primary">Khám phá ngay 🌸</a>
+    </section>
+
+    <!-- Search & Filter -->
+    <section class="controls-section" id="collection">
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="searchInput" placeholder="Tìm kẹp hoa cúc, gấu bông, kẹp nơ...">
+        </div>
+        <div class="filter-buttons">
+            <button class="filter-btn active" data-category="all">Tất cả (8)</button>
+            <button class="filter-btn" data-category="cang-cua">Kẹp càng cua</button>
+            <button class="filter-btn" data-category="kep-no">Kẹp nơ & Vải</button>
+            <button class="filter-btn" data-category="kep-bam">Kẹp bấm & Tăm</button>
+            <button class="filter-btn" data-category="thu-bong">Thú bông & Len</button>
+        </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section class="products-section">
+        <div class="products-grid" id="productsGrid">
+            <!-- Sản phẩm được render tự động bằng JS -->
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section" id="tips">
+        <h2>💡 Bí kíp chọn kẹp chuẩn gu nàng thơ</h2>
+        <div class="tips-grid">
+            <div class="tip-card">
+                <span class="tip-icon">🦋</span>
+                <h3>Tóc dày & dài</h3>
+                <p>Hãy chọn <strong>kẹp càng cua cỡ lớn</strong> (10-12cm) chất liệu nhựa nhám để giữ tóc chắc chắn cả ngày mà không bị tuột.</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-icon">🍓</span>
+                <h3>Tóc mái bay / Tóc ngắn</h3>
+                <p>Những chiếc <strong>kẹp bấm mini</strong> hoặc <strong>kẹp thú bông</strong> kẹp lệch một bên mai sẽ giúp gương mặt trông rạng rỡ hơn hẳn.</p>
+            </div>
+            <div class="tip-card">
+                <span class="tip-icon">🎀</span>
+                <h3>Đi tiệc & Hẹn hò</h3>
+                <p>Buộc tóc nửa đầu và nhấn nhá bằng một chiếc <strong>kẹp nơ lụa ruy băng</strong> dáng dài để tăng vẻ thướt tha, tiểu thư.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>✨ Làm bằng cả trái tim tại <strong>Tiệm Kẹp Nhà Mây</strong> 💖</p>
+        <p style="margin-top: 6px; font-size: 0.85rem;">Chúc bạn luôn xinh đẹp và rạng rỡ mỗi ngày!</p>
+    </footer>
+
+    <!-- Modal Chi Tiết -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            <div class="modal-svg" id="modalSvg"></div>
+            <span class="product-category" id="modalCategory"></span>
+            <h2 id="modalTitle" style="margin: 5px 0 10px;"></h2>
+            <p id="modalDesc" style="color: var(--text-muted); font-size: 0.95rem;"></p>
+            <div class="styling-tip-box">
+                <strong>✨ Gợi ý phối đồ & Kiểu tóc:</strong>
+                <p id="modalTip" style="margin-top: 5px;"></p>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="price" id="modalPrice" style="font-size: 1.3rem;"></span>
+                <button class="btn-primary" onclick="closeModal()">Đáng yêu quá, đóng lại 💕</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Danh sách các loại kẹp tóc kèm hình minh họa SVG đáng yêu
+        const hairClips = [
+            {
+                id: 1,
+                name: "Kẹp Càng Cua Hoa Cúc Bơ",
+                category: "cang-cua",
+                categoryName: "Kẹp càng cua",
+                price: "35.000đ",
+                tag: "Bán chạy",
+                bgColor: "#FFF3D6",
+                desc: "Chất liệu nhựa nhám mịn lì, lò xo chắc chắn không đau đầu, màu vàng bơ tôn da.",
+                tip: "Rất hợp khi búi tóc cao gọn gàng mùa hè, phối cùng áo thun trắng hoặc váy hoa nhí.",
+                svg: `<svg viewBox="0 0 100 100">
+                        <path d="M25 75 C20 40, 35 20, 50 20 C65 20, 80 40, 75 75 Z" fill="#FFD166" stroke="#E0A82E" stroke-width="2.5"/>
+                        <rect x="32" y="70" width="6" height="12" rx="3" fill="#FFD166" stroke="#E0A82E" stroke-width="2"/>
+                        <rect x="47" y="70" width="6" height="12" rx="3" fill="#FFD166" stroke="#E0A82E" stroke-width="2"/>
+                        <rect x="62" y="70" width="6" height="12" rx="3" fill="#FFD166" stroke="#E0A82E" stroke-width="2"/>
+                        <!-- Hoa cúc -->
+                        <circle cx="50" cy="40" r="7" fill="#FFF"/>
+                        <circle cx="42" cy="46" r="7" fill="#FFF"/>
+                        <circle cx="58" cy="46" r="7" fill="#FFF"/>
+                        <circle cx="45" cy="54" r="7" fill="#FFF"/>
+                        <circle cx="55" cy="54" r="7" fill="#FFF"/>
+                        <circle cx="50" cy="48" r="6" fill="#FF9F1C"/>
+                      </svg>`
+            },
+            {
+                id: 2,
+                name: "Kẹp Nơ Lụa Công Chúa",
+                category: "kep-no",
+                categoryName: "Kẹp nơ & Vải",
+                price: "42.000đ",
+                tag: "Hot Trend",
+                bgColor: "#FFE6EE",
+                desc: "Vải lụa satin mềm mại rủ nhẹ nhàng, kẹp mỏ vịt bọc vải không làm gãy nếp tóc.",
+                tip: "Buộc tóc nửa đầu rồi kẹp chiếc nơ này vào, đảm bảo hóa thân thành nàng thơ dịu dàng ngay tức thì!",
+                svg: `<svg viewBox="0 0 100 100">
+                        <!-- Dây ruy băng rủ -->
+                        <path d="M46 48 L30 85 L42 80 L48 52 Z" fill="#FF8FAB" stroke="#FB6F92" stroke-width="2"/>
+                        <path d="M54 48 L70 85 L58 80 L52 52 Z" fill="#FF8FAB" stroke="#FB6F92" stroke-width="2"/>
+                        <!-- Cánh nơ -->
+                        <path d="M48 45 C20 20, 15 55, 48 48 Z" fill="#FFB3C6" stroke="#FB6F92" stroke-width="2.5"/>
+                        <path d="M52 45 C80 20, 85 55, 52 48 Z" fill="#FFB3C6" stroke="#FB6F92" stroke-width="2.5"/>
+                        <!-- Nút thắt giữa -->
+                        <rect x="44" y="40" width="12" height="14" rx="5" fill="#FB6F92"/>
+                      </svg>`
+            },
+            {
+                id: 3,
+                name: "Kẹp Bấm Dâu Tây Ngọt Ngào",
+                category: "kep-bam",
+                categoryName: "Kẹp bấm & Tăm",
+                price: "22.000đ",
+                tag: "Siêu Xinh",
+                bgColor: "#E2F8F3",
+                desc: "Set kẹp bấm giọt nước phủ sơn tĩnh điện kèm charm dâu tây 3D bóng bẩy.",
+                tip: "Kẹp hai chiếc song song bên mái trái để giữ tóc mái gọn gàng khi học tập hoặc đi chơi.",
+                svg: `<svg viewBox="0 0 100 100">
+                        <!-- Thân kẹp bấm -->
+                        <path d="M20 50 C20 35, 75 40, 82 50 C75 60, 20 65, 20 50 Z" fill="#FFCCD5" stroke="#FF758F" stroke-width="3"/>
+                        <!-- Quả dâu tây -->
+                        <path d="M35 42 C28 42, 26 55, 36 60 C46 55, 44 42, 35 42 Z" fill="#FF4D6D"/>
+                        <path d="M30 42 L35 36 L40 42 Z" fill="#52B788"/>
+                        <circle cx="34" cy="49" r="1.2" fill="#FFF3B0"/>
+                        <circle cx="38" cy="52" r="1.2" fill="#FFF3B0"/>
+                        <circle cx="35" cy="55" r="1.2" fill="#FFF3B0"/>
+                      </svg>`
+            },
+            {
+                id: 4,
+                name: "Kẹp Gấu Bông Tai Cụp",
+                category: "thu-bong",
+                categoryName: "Thú bông & Len",
+                price: "48.000đ",
+                tag: "Mới về",
+                bgColor: "#EAE4FF",
+                desc: "Bé gấu bông lông cừu mềm mịn như đám mây, gắn trên kẹp mỏ vịt siêu nhẹ.",
+                tip: "Kẹp lên tóc tết hai bên hoặc kẹp lên quai túi tote đều cực kỳ nổi bật!",
+                svg: `<svg viewBox="0 0 100 100">
+                        <!-- Tai gấu -->
+                        <circle cx="30" cy="33" r="11" fill="#D4A373" stroke="#A97142" stroke-width="2"/>
+                        <circle cx="70" cy="33" r="11" fill="#D4A373" stroke="#A97142" stroke-width="2"/>
+                        <circle cx="30" cy="33" r="6" fill="#FAEDCD"/>
+                        <circle cx="70" cy="33" r="6" fill="#FAEDCD"/>
+                        <!-- Mặt gấu -->
+                        <ellipse cx="50" cy="52" rx="26" ry="23" fill="#D4A373" stroke="#A97142" stroke-width="2"/>
+                        <!-- Mõm & mắt -->
+                        <ellipse cx="50" cy="58" rx="9" ry="7" fill="#FAEDCD"/>
+                        <circle cx="40" cy="48" r="2.8" fill="#3D2B1F"/>
+                        <circle cx="60" cy="48" r="2.8" fill="#3D2B1F"/>
+                        <ellipse cx="50" cy="55" rx="3.5" ry="2.5" fill="#3D2B1F"/>
+                        <circle cx="33" cy="55" r="3.5" fill="#FF8FAB" opacity="0.6"/>
+                        <circle cx="67" cy="55" r="3.5" fill="#FF8FAB" opacity="0.6"/>
+                      </svg>`
+            },
+            {
+                id: 5,
+                name: "Kẹp Càng Cua Ngọc Trai Tím",
+                category: "cang-cua",
+                categoryName: "Kẹp càng cua",
+                price: "45.000đ",
+                tag: "Thanh lịch",
+                bgColor: "#F3E8FF",
+                desc: "Nhựa acrylic trong suốt ánh tím mộng mơ đính hàng ngọc trai nhân tạo sáng bóng.",
+                tip: "Cực kỳ hợp cho các buổi cà phê cuối tuần hoặc diện cùng áo sơ mi thanh lịch.",
+                svg: `<svg viewBox="0 0 100 100">
+                        <path d="M22 72 C20 35, 35 22, 50 22 C65 22, 80 35, 78 72 Z" fill="#D8BBFF" opacity="0.85" stroke="#9D4EDD" stroke-width="2.5"/>
+                        <circle cx="35" cy="45" r="5" fill="#FFF" stroke="#E0AAFF" stroke-width="1"/>
+                        <circle cx="50" cy="38" r="6" fill="#FFF" stroke="#E0AAFF" stroke-width="1"/>
+                        <circle cx="65" cy="45" r="5" fill="#FFF" stroke="#E0AAFF" stroke-width="1"/>
+                        <circle cx="42" cy="57" r="5" fill="#FFF" stroke="#E0AAFF" stroke-width="1"/>
+                        <circle cx="58" cy="57" r="5" fill="#FFF" stroke="#E0AAFF" stroke-width="1"/>
+                      </svg>`
+            },
+            {
+                id: 6,
+                name: "Kẹp Móc Len Cà Rốt Nhí",
+                category: "thu-bong",
+                categoryName: "Thú bông & Len",
+                price: "30.000đ",
+                tag: "Handmade",
+                bgColor: "#FFF0E5",
+                desc: "Móc tay tỉ mỉ bằng sợi len milk cotton mềm mại, không xù lông.",
+                tip: "Phối cùng bộ đồ tông màu đất, kem hoặc xanh lá pastel sẽ trông rất dễ thương.",
+                svg: `<svg viewBox="0 0 100 100">
+                        <!-- Lá cà rốt -->
+                        <path d="M50 32 C42 15, 35 25, 46 34" fill="#70E000" stroke="#38B000" stroke-width="2"/>
+                        <path d="M50 32 C50 12, 55 15, 52 34" fill="#70E000" stroke="#38B000" stroke-width="2"/>
+                        <path d="M50 32 C60 15, 65 25, 54 34" fill="#70E000" stroke="#38B000" stroke-width="2"/>
+                        <!-- Củ cà rốt -->
+                        <path d="M36 35 C36 30, 64 30, 64 35 C62 60, 54 82, 50 82 C46 82, 38 60, 36 35 Z" fill="#FF9100" stroke="#E85D04" stroke-width="2.5"/>
+                        <!-- Mặt cười cute -->
+                        <circle cx="45" cy="46" r="2" fill="#3D2B1F"/>
+                        <circle cx="55" cy="46" r="2" fill="#3D2B1F"/>
+                        <path d="M47 51 Q50 54 53 51" fill="none" stroke="#3D2B1F" stroke-width="2" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 7,
+                name: "Kẹp Tăm Cầu Vồng Pastel",
+                category: "kep-bam",
+                categoryName: "Kẹp bấm & Tăm",
+                price: "25.000đ",
+                tag: "Giá hời",
+                bgColor: "#E0F4FF",
+                desc: "Combo kẹp tăm đính cầu vồng và mây trắng xinh xắn, giữ tóc con cực đỉnh.",
+                tip: "Cài xen kẽ 2-3 chiếc khi buộc tóc đuôi ngựa cao để tạo điểm nhấn năng động.",
+                svg: `<svg viewBox="0 0 100 100">
+                        <line x1="20" y1="65" x2="80" y2="65" stroke="#90E0EF" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Cầu vồng -->
+                        <path d="M32 62 A18 18 0 0 1 68 62" fill="none" stroke="#FF8FAB" stroke-width="5"/>
+                        <path d="M37 62 A13 13 0 0 1 63 62" fill="none" stroke="#FFD166" stroke-width="5"/>
+                        <path d="M42 62 A8 8 0 0 1 58 62" fill="none" stroke="#8ECAE6" stroke-width="5"/>
+                        <!-- Mây -->
+                        <circle cx="32" cy="64" r="6" fill="#FFF" stroke="#CDEAC0" stroke-width="1"/>
+                        <circle cx="68" cy="64" r="6" fill="#FFF" stroke="#CDEAC0" stroke-width="1"/>
+                      </svg>`
+            },
+            {
+                id: 8,
+                name: "Kẹp Nơ Caro Xanh Bạc Hà",
+                category: "kep-no",
+                categoryName: "Kẹp nơ & Vải",
+                price: "38.000đ",
+                tag: "Thanh mát",
+                bgColor: "#E2F8F3",
+                desc: "Vải cotton họa tiết kẻ caro vintage thoáng mát, phom nơ cứng cáp giữ dáng đẹp.",
+                tip: "Dành cho những ngày nắng nhẹ, kết hợp cùng váy trắng xòe là chuẩn bài đi dạo phố!",
+                svg: `<svg viewBox="0 0 100 100">
+                        <defs>
+                            <pattern id="caro" width="10" height="10" patternUnits="userSpaceOnUse">
+                                <rect width="10" height="10" fill="#B8F2E6"/>
+                                <rect width="5" height="10" fill="#80ED99" opacity="0.4"/>
+                                <rect width="10" height="5" fill="#80ED99" opacity="0.4"/>
+                            </pattern>
+                        </defs>
+                        <path d="M48 48 C18 22, 16 74, 48 52 Z" fill="url(#caro)" stroke="#57CC99" stroke-width="2.5"/>
+                        <path d="M52 48 C82 22, 84 74, 52 52 Z" fill="url(#caro)" stroke="#57CC99" stroke-width="2.5"/>
+                        <rect x="44" y="42" width="12" height="16" rx="4" fill="#57CC99"/>
+                      </svg>`
+            }
+        ];
+
+        let favorites = [];
+        let showingFavOnly = false;
+        let currentCategory = "all";
+
+        const productsGrid = document.getElementById("productsGrid");
+        const searchInput = document.getElementById("searchInput");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const favCountEl = document.getElementById("fav-count");
+
+        // Hàm render sản phẩm
+        function renderProducts() {
+            const keyword = searchInput.value.toLowerCase().trim();
+            
+            const filtered = hairClips.filter(item => {
+                const matchCategory = currentCategory === "all" || item.category === currentCategory;
+                const matchSearch = item.name.toLowerCase().includes(keyword) || item.desc.toLowerCase().includes(keyword);
+                const matchFav = !showingFavOnly || favorites.includes(item.id);
+                return matchCategory && matchSearch && matchFav;
+            });
+
+            if (filtered.length === 0) {
+                productsGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px; color: var(--text-muted);">
+                        <p style="font-size: 2rem;">🥺</p>
+                        <p>Chưa tìm thấy mẫu kẹp nào khớp với yêu cầu của bạn rồi!</p>
+                        ${showingFavOnly ? '<button class="detail-btn" style="margin-top:15px;" onclick="showFavoritesOnly()">Xem lại tất cả sản phẩm</button>' : ''}
+                    </div>
+                `;
+                return;
+            }
+
+            productsGrid.innerHTML = filtered.map(item => {
+                const isFav = favorites.includes(item.id);
+                return `
+                    <div class="product-card">
+                        <span class="tag-badge">${item.tag}</span>
+                        <button class="fav-btn" onclick="toggleFavorite(${item.id})" title="Thêm vào yêu thích">
+                            ${isFav ? '💖' : '🤍'}
+                        </button>
+                        <div class="product-img-box" style="background-color: ${item.bgColor};">
+                            ${item.svg}
+                        </div>
+                        <span class="product-category">${item.categoryName}</span>
+                        <h3 class="product-title">${item.name}</h3>
+                        <p class="product-desc">${item.desc}</p>
+                        <div class="product-footer">
+                            <span class="price">${item.price}</span>
+                            <button class="detail-btn" onclick="openModal(${item.id})">Xem chi tiết</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Lọc theo danh mục
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                showingFavOnly = false;
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentCategory = btn.getAttribute("data-category");
+                renderProducts();
+            });
+        });
+
+        // Tìm kiếm
+        searchInput.addEventListener("input", renderProducts);
+
+        // Thả tim yêu thích
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(favId => favId !== id);
+            } else {
+                favorites.push(id);
+            }
+            favCountEl.textContent = favorites.length;
+            renderProducts();
+        }
+
+        // Xem danh sách yêu thích
+        function showFavoritesOnly() {
+            showingFavOnly = !showingFavOnly;
+            renderProducts();
+            document.getElementById("collection").scrollIntoView({ behavior: "smooth" });
+        }
+
+        // Mở Modal chi tiết
+        function openModal(id) {
+            const item = hairClips.find(p => p.id === id);
+            if (!item) return;
+            document.getElementById("modalSvg").innerHTML = item.svg;
+            document.getElementById("modalSvg").style.backgroundColor = item.bgColor;
+            document.getElementById("modalCategory").textContent = item.categoryName;
+            document.getElementById("modalTitle").textContent = item.name;
+            document.getElementById("modalDesc").textContent = item.desc;
+            document.getElementById("modalTip").textContent = item.tip;
+            document.getElementById("modalPrice").textContent = item.price;
+            document.getElementById("productModal").classList.add("show");
+        }
+
+        // Đóng Modal
+        function closeModal() {
+            document.getElementById("productModal").classList.remove("show");
+        }
+
+        // Đóng modal khi bấm ra ngoài
+        document.getElementById("productModal").addEventListener("click", (e) => {
+            if (e.target.id === "productModal") closeModal();
+        });
+
+        // Khởi chạy lần đầu
+        renderProducts();
+    </script>
+</body>
+</html>
